@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>AtomLerm — Добро пожаловать</title>
+<style>
+  :root{
+    --bg:#07080d; --panel:#10121c; --line:#232739;
+    --text:#e9ecf5; --muted:#8b91a7; --accent:#8b5cf6; --accent2:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Inter,Arial,sans-serif;
+    display:flex;flex-direction:column;
+    user-select:none;overflow:hidden;
+    background-image:radial-gradient(circle at 15% 10%,rgba(139,92,246,.14),transparent 45%),
+                     radial-gradient(circle at 85% 90%,rgba(139,92,246,.1),transparent 45%);
+  }
+  header{display:flex;align-items:center;gap:12px;padding:22px 30px}
+  .logo-badge{
+    width:36px;height:36px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),#6d3fd1);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 20px rgba(139,92,246,.4);
+  }
+  .logo-badge svg{width:20px;height:20px;stroke:#fff}
+  header b{font-size:17px}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:0 60px;position:relative}
+  .slide{display:none;max-width:560px;text-align:center;animation:fade .3s ease}
+  .slide.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+  .slide .icon{
+    width:74px;height:74px;margin:0 auto 26px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(139,92,246,.08));
+    border:1px solid rgba(139,92,246,.4);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slide .icon svg{width:36px;height:36px;stroke:var(--accent2)}
+  .slide h1{font-size:27px;font-weight:800;margin-bottom:14px;letter-spacing:-.4px}
+  .slide h1 span{color:var(--accent2)}
+  .slide p{font-size:14.5px;line-height:1.7;color:var(--muted)}
+  .slide .steps{text-align:left;margin-top:22px;display:flex;flex-direction:column;gap:10px}
+  .slide .steps div{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px;font-size:13.5px;color:#c9cfe0;display:flex;gap:12px;align-items:center;
+  }
+  .slide .steps b{
+    min-width:26px;height:26px;border-radius:8px;background:rgba(139,92,246,.2);
+    color:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:13px;
+  }
+
+  /* стрелки навигации */
+  .arrow{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:52px;height:52px;border-radius:50%;cursor:pointer;
+    background:var(--panel);border:1px solid var(--line);
+    color:var(--text);display:flex;align-items:center;justify-content:center;
+    transition:.15s;
+  }
+  .arrow:hover{border-color:var(--accent);background:#161a2b;box-shadow:0 0 18px rgba(139,92,246,.25)}
+  .arrow svg{width:22px;height:22px;stroke:currentColor}
+  #arrowPrev{left:26px} #arrowNext{right:26px}
+  .arrow.disabled{opacity:.3;pointer-events:none}
+
+  footer{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 34px;font-size:13px;color:var(--muted);
+  }
+  .brand-mark{font-weight:800;letter-spacing:.4px}
+  .brand-mark b{color:var(--accent2)}
+  .dots{display:flex;gap:8px;align-items:center}
+  .dot{width:8px;height:8px;border-radius:50%;background:#2a2f44;cursor:pointer;transition:.2s}
+  .dot.active{background:var(--accent);width:22px;border-radius:5px}
+  .skip{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+  .skip:hover{color:var(--text)}
+  .finish{
+    padding:9px 22px;border:0;border-radius:10px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),#7045d6);color:#fff;
+    font-weight:800;font-size:13px;font-family:inherit;display:none;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-badge">
+    <img src="../icon.png" alt="AtomLerm" style="width:32px;height:32px;border-radius:9px;object-fit:cover;box-shadow:0 4px 14px rgba(56,189,248,0.28);" />
+  <b>AtomLerm</b>
+</header>
+
+<main>
+  <button class="arrow disabled" id="arrowPrev" title="Назад">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+
+  <!-- СЛАЙД 1 -->
+  <section class="slide active" data-slide="0">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/>
+      </svg>
+    </div>
+    <h1>Добро пожаловать в <span>AtomLerm</span></h1>
+    <p>Это пульт управления твоим стримом: аукцион донатеров, таймер продления и виджеты для OBS — всё в одном окне. Пройди короткую инструкцию, чтобы ничего не пропустить.</p>
+  </section>
+
+  <!-- СЛАЙД 2 -->
+  <section class="slide" data-slide="1">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>
+      </svg>
+    </div>
+    <h1>Таймер и аукцион</h1>
+    <p>Управляй аукционом в разделе «Таймер»:</p>
+    <div class="steps">
+      <div><b>1</b> Нажми «Запустить аукцион» — ставки начнут приниматься.</div>
+      <div><b>2</b> Каждый донат выше минималки добавляет участника в список.</div>
+      <div><b>3</b> Когда время выйдет, победитель получит корону 👑</div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 3 -->
+  <section class="slide" data-slide="2">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>
+      </svg>
+    </div>
+    <h1>Виджеты для OBS</h1>
+    <p>В разделе «Виджеты» найдёшь ссылки-оверлеи. Добавь их в OBS как источник «Браузер»:</p>
+    <div class="steps">
+      <div><b>/</b> Список донатеров — http://127.0.0.1:3000</div>
+      <div><b>/</b> Виджет таймера — http://127.0.0.1:3000/timer</div>
+      <div><b>/</b> Текстовый оверлей — http://127.0.0.1:3000/text</div>
+    </div>
+  </section>
+
+  <!-- СЛАЙД 4 -->
+  <section class="slide" data-slide="3">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+    </div>
+    <h1>Всё готово!</h1>
+    <p>Не забудь подключить DonationAlerts во вкладке «Настройки» и задать минимальный донат. Управляй дизайном списка и пульта в разделе «Дизайн». Удачного стрима!</p>
+  </section>
+
+  <button class="arrow" id="arrowNext" title="Далее">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</main>
+
+<footer>
+  <span class="brand-mark"><b>blinksi</b>™</span>
+  <div class="dots" id="dots"></div>
+  <button class="skip" id="skipBtn">Пропустить</button>
+  <button class="finish" id="finishBtn">Начать работу →</button>
+</footer>
+
+<script>
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var prevBtn = document.getElementById('arrowPrev');
+  var nextBtn = document.getElementById('arrowNext');
+  var skipBtn = document.getElementById('skipBtn');
+  var finishBtn = document.getElementById('finishBtn');
+  var current = 0;
+
+  slides.forEach(function (_, i) {
+    var d = document.createElement('span');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = function () { go(i); };
+    dotsBox.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, j) { s.classList.toggle('active', j === current); });
+    dots.forEach(function (d, j) { d.classList.toggle('active', j === current); });
+    prevBtn.classList.toggle('disabled', current === 0);
+    nextBtn.style.display = current === slides.length - 1 ? 'none' : 'flex';
+    skipBtn.style.display = current === slides.length - 1 ? 'none' : 'block';
+    finishBtn.style.display = current === slides.length - 1 ? 'block' : 'none';
+  }
+
+  prevBtn.onclick = function () { go(current - 1); };
+  nextBtn.onclick = function () { go(current + 1); };
+  skipBtn.onclick = finish;
+  finishBtn.onclick = finish;
+
+  // стрелки клавиатуры
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') go(current + 1);
+    if (e.key === 'ArrowLeft') go(current - 1);
+    if (e.key === 'Enter' && current === slides.length - 1) finish();
+  });
+
+  async function finish() {
+    await window.atomlerm.finishOnboarding();
+    window.atomlerm.goMain();
+  }
+
+  go(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>AtomLerm — Вход</title>
+<style>
+  :root{
+    --bg:#07080d; --panel:#10121c; --panel2:#151827; --line:#232739;
+    --text:#e9ecf5; --muted:#8b91a7; --accent:#8b5cf6; --accent2:#a78bfa;
+    --red:#f87171; --green:#4ade80;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Segoe UI",Inter,Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    background-image:radial-gradient(circle at 20% 0%,rgba(139,92,246,.12),transparent 40%),
+                     radial-gradient(circle at 90% 100%,rgba(139,92,246,.08),transparent 40%);
+    user-select:none;
+  }
+  .card{
+    width:360px; background:var(--panel);
+    border:1px solid var(--line); border-radius:18px;
+    padding:34px 30px 26px; box-shadow:0 20px 60px rgba(0,0,0,.5);
+    animation:pop .25s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .logo{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .logo-badge{
+    width:40px;height:40px;border-radius:11px;
+    background:linear-gradient(135deg,var(--accent),#6d3fd1);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 22px rgba(139,92,246,.45);
+  }
+  .logo-badge svg{width:22px;height:22px;stroke:#fff}
+  .logo b{font-size:19px;letter-spacing:.3px}
+  .tabs{
+    display:flex;background:#0b0d15;border:1px solid var(--line);
+    border-radius:11px;padding:4px;margin-bottom:22px;
+  }
+  .tabs button{
+    flex:1;padding:9px 0;border:0;border-radius:8px;background:transparent;
+    color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;
+    font-family:inherit;transition:.15s;
+  }
+  .tabs button.active{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px #2c3147}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .field input{
+    width:100%;padding:11px 13px;border-radius:10px;
+    border:1px solid #2b3044;background:#0b0d15;color:var(--text);
+    font-size:14px;font-family:inherit;outline:none;transition:.15s;
+  }
+  .field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+  .hidden{display:none}
+  .error{
+    display:none;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);
+    color:var(--red);font-size:12.5px;border-radius:10px;padding:9px 12px;margin-bottom:14px;
+  }
+  .submit{
+    width:100%;padding:12px;border:0;border-radius:11px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),#7045d6);color:#fff;
+    font-size:14px;font-weight:800;font-family:inherit;letter-spacing:.3px;
+    transition:.15s;box-shadow:0 6px 22px rgba(139,92,246,.3);
+  }
+  .submit:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .submit:active{transform:none}
+  .footer{margin-top:22px;text-align:center;font-size:12px;color:var(--muted)}
+  .footer b{color:var(--accent2);font-weight:800}
+  .label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.help-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+.help-circle:hover {
+  background: #f59e0b;
+  color: #000;
+  border-color: #f59e0b;
+}
+.help-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.help-modal-backdrop.open {
+  display: flex;
+}
+.help-modal {
+  background: #12141f;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  max-width: 420px;
+  width: 100%;
+  padding: 20px;
+  color: #e5e7eb;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.help-modal h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: #fff;
+}
+.help-modal ol {
+  padding-left: 18px;
+  margin: 0 0 14px;
+}
+.help-modal li {
+  margin-bottom: 6px;
+}
+.help-modal code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #fbbf24;
+}
+
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <img src="../icon.png" alt="AtomLerm" style="width:32px;height:32px;border-radius:9px;object-fit:cover;box-shadow:0 4px 14px rgba(56,189,248,0.28);" />
+      <b>AtomLerm</b>
+    </div>
+
+    <div class="tabs">
+      <button id="tabLogin" class="active" type="button">Вход</button>
+      <button id="tabRegister" type="button">Регистрация</button>
+    </div>
+
+    <div class="error" id="errorBox"></div>
+
+    <!-- ФОРМА ВХОДА -->
+    <form id="formLogin" autocomplete="off">
+      <div class="field">
+        <label>Логин</label>
+        <input id="loginUser" type="text" placeholder="Ваш логин" required>
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input id="loginPass" type="password" placeholder="••••••••" required>
+      </div>
+      <button class="submit" type="submit">Войти</button>
+    </form>
+
+    <!-- ФОРМА РЕГИСТРАЦИИ -->
+    <form id="formRegister" class="hidden" autocomplete="off">
+      <div class="field">
+        <label>Имя (ник на стриме)</label>
+        <input id="regName" type="text" placeholder="Например: AtomLerm" required>
+      </div>
+      <div class="field">
+        <label>Логин</label>
+        <input id="regLogin" type="text" placeholder="Только латиница, 3–32 символа" required>
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input id="regPass" type="password" placeholder="Минимум 6 символов" required>
+      </div>
+	  <div class="field">
+  <div class="label-row">
+    <label>DonationAlerts Client ID</label>
+    <button type="button" class="help-circle" id="openDaHelp" title="Где взять ключи?">?</button>
+  </div>
+  <input type="text" id="regClientId" placeholder="Например: 12345" />
+</div>
+
+<div class="field">
+  <div class="label-row">
+    <label>DonationAlerts Client Secret</label>
+  </div>
+  <input type="password" id="regClientSecret" placeholder="Вставьте секретный ключ" />
+</div>
+
+      <button class="submit" type="submit">Создать аккаунт</button>
+    </form>
+
+    <div class="footer">Сделано на <b>blinksi™</b></div>
+  </div>
+
+<script>
+  var tabLogin = document.getElementById('tabLogin');
+  var tabRegister = document.getElementById('tabRegister');
+  var formLogin = document.getElementById('formLogin');
+  var formRegister = document.getElementById('formRegister');
+  var errorBox = document.getElementById('errorBox');
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+  }
+  function clearError() { errorBox.style.display = 'none'; }
+
+  tabLogin.onclick = function () {
+    tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+    formLogin.classList.remove('hidden'); formRegister.classList.add('hidden');
+    clearError();
+  };
+  tabRegister.onclick = function () {
+    tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+    formRegister.classList.remove('hidden'); formLogin.classList.add('hidden');
+    clearError();
+  };
+
+  async function proceed() {
+    var st = await window.atomlerm.state();
+    if (!st.onboarded) window.atomlerm.goOnboarding();
+    else window.atomlerm.goMain();
+  }
+
+  formLogin.onsubmit = async function (e) {
+    e.preventDefault(); clearError();
+    var r = await window.atomlerm.login({
+      login: document.getElementById('loginUser').value,
+      password: document.getElementById('loginPass').value
+    });
+    if (!r.ok) return showError(r.error);
+    proceed();
+  };
+
+  formRegister.onsubmit = async function (e) {
+    e.preventDefault(); clearError();
+    var r = await window.atomlerm.register({
+      name: document.getElementById('regName').value,
+      login: document.getElementById('regLogin').value,
+      password: document.getElementById('regPass').value
+    });
+    if (!r.ok) return showError(r.error);
+    proceed();
+  };
+
+  // Если пользователь уже залогинен — сразу дальше
+  window.atomlerm.state().then(function (st) {
+    if (st.user) proceed();
+  });
+</script>
+<div class="help-modal-backdrop" id="daHelpModal">
+  <div class="help-modal">
+    <h3>Где взять Client ID и Client Secret?</h3>
+    <ol>
+      <li>Зайдите на сайт <b>donationalerts.com</b> под своим аккаунтом.</li>
+      <li>Откройте раздел <b>Настройки → Приложения (OAuth)</b> или перейдите в кабинет разработчика.</li>
+      <li>Нажмите <b>Создать новое приложение</b> и укажите любое название (например, <i>AtomLerm</i>).</li>
+      <li>В поле <b>Redirect URL</b> впишите строго:<br><code>http://127.0.0</code></li>
+      <li>Скопируйте выданные <b>ID приложения (Client ID)</b> и <b>API ключ (Client Secret)</b> в поля регистрации.</li>
+    </ol>
+    <button type="button" id="closeDaHelp" style="width:100%;padding:9px;border-radius:8px;border:none;background:#f59e0b;color:#000;font-weight:700;cursor:pointer;">Понятно</button>
+  </div>
+</div>
+
+<script>
+  const daModal = document.getElementById('daHelpModal');
+  document.getElementById('openDaHelp').addEventListener('click', () => daModal.classList.add('open'));
+  document.getElementById('closeDaHelp').addEventListener('click', () => daModal.classList.remove('open'));
+  daModal.addEventListener('click', (e) => { if (e.target === daModal) daModal.classList.remove('open'); });
+</script>
+
+</body>
+</html>
